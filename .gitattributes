@@ -5,3 +5,12 @@
 *.jpg binary
 *.zip binary
 *.pdf binary
+
+# --- Diff drivers ---
+*.blade.php diff=html
+*.css diff=css
+*.html diff=html
+*.md diff=markdown
+*.php diff=php
+
+/.github export-ignore

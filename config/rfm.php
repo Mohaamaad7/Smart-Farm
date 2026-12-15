@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+|--------------------------------------------------------------------------
+| RFM platform defaults
+|--------------------------------------------------------------------------
+| Bootstrap values only. Farm-level values (timezone, currency, locale) live on
+| the farm record; platform catalogs (languages, currencies) move to the
+| database in Phase 1 and are managed from the /admin panel.
+*/
+
+return [
+
+    'locales' => [
+        'ar' => ['native' => 'العربية', 'dir' => 'rtl'],
+        'en' => ['native' => 'English', 'dir' => 'ltr'],
+    ],
+
+    'default_locale' => 'ar',
+
+    'currencies' => ['EGP', 'SAR', 'AED', 'KWD', 'QAR', 'OMR', 'BHD', 'JOD', 'USD', 'EUR'],
+
+    'default_timezone' => 'Africa/Cairo',
+
+    'default_country' => 'EG',
+
+    /*
+     * Global role templates (spatie teams: farm_id = null → available in every farm).
+     * Permissions are attached in Phase 1 (Filament Shield).
+     */
+    'roles' => ['owner', 'manager', 'partner', 'supervisor', 'veterinarian', 'agronomist', 'accountant', 'worker'],
+
+];
