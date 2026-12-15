@@ -43,6 +43,17 @@ jobs:
 
       - run: composer install --no-interaction --prefer-dist --no-progress
 
+      # The Filament theme (and self-hosted fonts) are built by Vite; views need the manifest.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build front-end assets
+        run: |
+          npm ci
+          npm run build
+
       - name: Prepare environment
         run: |
           cp .env.example .env

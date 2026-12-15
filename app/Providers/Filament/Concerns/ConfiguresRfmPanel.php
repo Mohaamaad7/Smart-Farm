@@ -6,11 +6,14 @@ namespace App\Providers\Filament\Concerns;
 
 use App\Http\Middleware\SetLocale;
 use Filament\Actions\Action;
+use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -27,7 +30,30 @@ trait ConfiguresRfmPanel
     {
         return $panel
             ->brandName('RFM')
-            ->font('IBM Plex Sans Arabic')
+            ->brandLogo(fn (): string => asset((string) config('rfm.brand.logo_small')))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(fn (): string => asset((string) config('rfm.brand.favicon')))
+            // Cairo (UI) + Changa (display), self-hosted via @fontsource in the Vite theme.
+            ->font('Cairo', provider: LocalFontProvider::class)
+            ->viteTheme('resources/css/filament/app/theme.css')
+            ->renderHook(
+                PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,
+                fn (): ?View => filament()->hasRegistration()
+                    ? view('filament.auth.switch-prompt', [
+                        'text' => __('brand.login.no_account'),
+                        'label' => __('brand.login.register'),
+                        'url' => filament()->getRegistrationUrl(),
+                    ])
+                    : null,
+            )
+            ->renderHook(
+                PanelsRenderHook::AUTH_REGISTER_FORM_AFTER,
+                fn (): View => view('filament.auth.switch-prompt', [
+                    'text' => __('brand.register.have_account'),
+                    'label' => __('brand.register.login'),
+                    'url' => filament()->getLoginUrl(),
+                ]),
+            )
             ->colors([
                 'primary' => Color::Amber,
                 'gray' => Color::Stone,
