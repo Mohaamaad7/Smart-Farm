@@ -1,0 +1,28 @@
+# --- Client legacy data (real farm records — never commit; see ADR-0004) ---
+/legacy/
+
+# --- Laravel ---
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/bootstrap/cache/*.php
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+/.phpunit.cache
+/auth.json
+
+# --- Tooling / OS ---
+/.idea/
+/.vscode/
+/.fleet/
+/.zed/
+.DS_Store
+Thumbs.db
+*.log
+/.claude/settings.local.json
