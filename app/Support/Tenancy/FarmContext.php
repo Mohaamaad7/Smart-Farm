@@ -73,6 +73,15 @@ final class FarmContext
     }
 
     /**
+     * Request-wide platform mode. Used only by the /admin panel middleware after
+     * authentication of a platform admin; the scoped singleton resets it per request.
+     */
+    public function enterPlatformMode(): void
+    {
+        $this->bypassDepth++;
+    }
+
+    /**
      * Platform-level access across all farms (platform admin panel, system jobs).
      * Must be used explicitly and narrowly.
      *

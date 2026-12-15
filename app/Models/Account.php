@@ -31,6 +31,11 @@ class Account extends Model
 
     protected $fillable = ['name', 'owner_id', 'status'];
 
+    /** Mirrors DB defaults so freshly created models are complete (strict mode). */
+    protected $attributes = [
+        'status' => 'active',
+    ];
+
     /**
      * @return list<string>
      */

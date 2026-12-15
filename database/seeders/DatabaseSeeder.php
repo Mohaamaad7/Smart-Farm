@@ -4,24 +4,37 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Domain\Platform\Actions\CreateFarm;
+use App\Domain\Platform\Actions\EnsureRoleTemplates;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        app(EnsureRoleTemplates::class)();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        if (! app()->environment('local')) {
+            return;
+        }
+
+        // Local development accounts only (password = "password", see UserFactory).
+        User::factory()->platformAdmin()->create([
+            'name' => 'Platform Admin',
+            'email' => 'admin@rfm.test',
+        ]);
+
+        $owner = User::factory()->create([
+            'name' => 'Demo Farm Owner',
+            'email' => 'owner@rfm.test',
+        ]);
+
+        app(CreateFarm::class)($owner, [
+            'name' => 'مزرعة تجريبية',
+            'timezone' => 'Africa/Cairo',
+            'currency' => 'EGP',
+            'locale' => 'ar',
         ]);
     }
 }

@@ -41,6 +41,12 @@ class User extends Authenticatable implements FilamentUser, HasTenants
     use Notifiable;
     use SoftDeletes;
 
+    /** Mirrors DB defaults so freshly created models are complete (strict mode). */
+    protected $attributes = [
+        'locale' => 'ar',
+        'is_platform_admin' => false,
+    ];
+
     /**
      * @return array<string, string>
      */

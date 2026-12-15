@@ -42,6 +42,14 @@ class Farm extends Model implements HasName
         'account_id', 'name', 'slug', 'country_code', 'timezone', 'currency', 'locale', 'location', 'settings',
     ];
 
+    /** Mirrors DB defaults so freshly created models are complete (strict mode). */
+    protected $attributes = [
+        'country_code' => 'EG',
+        'timezone' => 'Africa/Cairo',
+        'currency' => 'EGP',
+        'locale' => 'ar',
+    ];
+
     protected function casts(): array
     {
         return [
