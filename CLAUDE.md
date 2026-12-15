@@ -40,6 +40,7 @@
 - الريبو: `https://github.com/Mohaamaad7/Smart-Farm` (الفرع `main`).
 - **Conventional Commits** بالإنجليزي: `feat(livestock): ...`، `fix(accounting): ...`، `docs: ...`، `chore: ...`، `test: ...`، `refactor: ...`.
 - commit صغير ومتماسك لكل خطوة منطقية، **بعد ما الاختبارات تنجح**. والـ commit hash يتسجل في الـ worklog.
+- **الـ push مسؤوليتي:** بعمل `git push` بنفسي بعد كل commit. المصادقة عن طريق Git Credential Manager (`credential.helper=manager` على مستوى الريبو).
 - الشغل الكبير يكون على فرع `feature/<module>-<short>` ويتدمج في `main` بعد التحقق.
 - **ممنوع رفعه:** `.env`، أسرار، مفاتيح، `vendor/`، `node_modules/`، و**بيانات العملاء الحقيقية** (مجلد `legacy/` مستبعد لأن الريبو عام).
 - ممنوع `--force` على `main` أو تعديل تاريخ اتنشر.
