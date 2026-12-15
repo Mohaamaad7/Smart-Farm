@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 return [
 
-    'version' => '0.1.0',
+    'version' => '0.2.0',
 
     /*
      * Product branding shown on public/auth screens.
