@@ -11,11 +11,11 @@ return [
     'support' => 'الدعم الفني',
     'terms' => 'الشروط والأحكام',
     'language' => 'اللغة',
-
     'login' => [
         'heading' => 'تسجيل الدخول',
         'subheading' => 'مرحباً بك مجدداً في نظام إدارة المزارع المتكامل',
-        'email_placeholder' => 'name@example.com',
+        'identifier' => 'اسم المستخدم أو البريد أو الموبايل',
+        'identifier_placeholder' => 'مثال: ahmed أو 01xxxxxxxxx',
         'no_account' => 'ليس لديك حساب؟',
         'register' => 'إنشاء حساب جديد',
     ],
@@ -23,6 +23,8 @@ return [
     'register' => [
         'heading' => 'إنشاء حساب جديد',
         'subheading' => 'ابدأ إدارة مزرعتك في دقائق',
+        'username' => 'اسم المستخدم',
+        'username_help' => 'حروف إنجليزية وأرقام ويبدأ بحرف، ويمكنك الدخول به بدلاً من البريد. مثال: :example',
         'have_account' => 'لديك حساب بالفعل؟',
         'login' => 'تسجيل الدخول',
     ],

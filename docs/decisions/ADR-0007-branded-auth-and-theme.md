@@ -12,7 +12,12 @@
 1. **Layout خاص** في `resources/views/filament/auth/layout.blade.php`، بنفس هيكل `layout.simple` بتاع Filament (Render hooks، Modals، تحقق بخطوتين). وصفحات `Login` و `Register` و `RequestPasswordReset` و `ResetPassword` في `app/Filament/Auth` بتشاور عليه بـ `$layout`.
 2. **ممنوع تعديل أو نشر Views الخاصة بـ Filament (vendor).** والإضافات بتتعمل بـ Render Hooks الرسمية (`AUTH_LOGIN_FORM_AFTER` و `AUTH_REGISTER_FORM_AFTER`).
 3. **ثيم Vite + Tailwind 4** (`resources/css/filament/app/theme.css`) مشترك بين اللوحتين.
-4. **الخط على السيرفر:** IBM Plex Sans Arabic من `@fontsource` (الأوزان 400–700)، مع `LocalFontProvider`. يعني مفيش أي طلب لموقع خطوط خارجي.
+4. **الخطوط على السيرفر** (`@fontsource` + `LocalFontProvider`)، ومفيش أي طلب لموقع خطوط خارجي:
+   - **Cairo** (400–700): للواجهة والنصوص، لأنه واضح في الأحجام الصغيرة وحروفه اللاتينية متناسقة.
+   - **Changa** (600–700): للعناوين والعلامة (`--rfm-font-display`)، لطابعه الهندسي القوي.
+   - (اتغير يوم 2026-12-15 من IBM Plex Sans Arabic بناءً على توجيه المستخدم لخطوط عربية بشخصية أوضح.)
+6. **الصورة الجانبية:** مشهد المزرعة من `resources/brand/login-bg.png`، بيتحوّل لـ WebP بالسكربت `scripts/brand/build-brand-assets.php`، بعرض كامل ومثبت تحت، وحافته العليا متلاشية في تدرج السما.
+7. **نصوص الواجهة بالفصحى المبسطة**، وأي كلمة لاتينية جوه نص عربي بتتعزل بـ `<bdi>`.
 5. **أصول الهوية بتتعدّل من الإعدادات:** `config/rfm.php` ← `brand` (اللوجو، صورة الدخول، روابط الدعم والشروط)، ونصوص الهوية في `lang/{ar,en}/brand.php`.
 
 ## البدائل المرفوضة

@@ -30,11 +30,11 @@ trait ConfiguresRfmPanel
     {
         return $panel
             ->brandName('RFM')
-            ->brandLogo(fn (): string => asset((string) config('rfm.brand.logo')))
-            ->brandLogoHeight('2.25rem')
-            ->favicon(fn (): string => asset((string) config('rfm.brand.logo')))
-            // Self-hosted via @fontsource in the Vite theme (no external font CDN).
-            ->font('IBM Plex Sans Arabic', provider: LocalFontProvider::class)
+            ->brandLogo(fn (): string => asset((string) config('rfm.brand.logo_small')))
+            ->brandLogoHeight('2.5rem')
+            ->favicon(fn (): string => asset((string) config('rfm.brand.favicon')))
+            // Cairo (UI) + Changa (display), self-hosted via @fontsource in the Vite theme.
+            ->font('Cairo', provider: LocalFontProvider::class)
             ->viteTheme('resources/css/filament/app/theme.css')
             ->renderHook(
                 PanelsRenderHook::AUTH_LOGIN_FORM_AFTER,

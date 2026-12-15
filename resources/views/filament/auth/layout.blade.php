@@ -23,7 +23,7 @@
         <section class="rfm-auth__panel">
             <header class="rfm-auth__topbar">
                 <div class="rfm-auth__brand">
-                    <img src="{{ asset($brand['logo']) }}" alt="{{ $brand['code'] }}" class="rfm-auth__brand-logo" width="48" height="48">
+                    <img src="{{ asset($brand['logo_small']) }}" alt="{{ $brand['code'] }}" class="rfm-auth__brand-logo" width="48" height="48">
                     <div class="rfm-auth__brand-text">
                         <span class="rfm-auth__brand-code">{{ $brand['code'] }}</span>
                         <span class="rfm-auth__brand-name">{{ $brand['name_en'] }}</span>
@@ -74,14 +74,15 @@
             </footer>
         </section>
 
-        {{-- Showcase column (hidden on small screens) --}}
+        {{-- Showcase column (hidden on small screens): brand scene built from resources/brand/login-bg.png --}}
         <aside class="rfm-auth__hero" aria-hidden="true">
             <div class="rfm-auth__hero-copy">
                 <h1 class="rfm-auth__hero-title">{{ __('brand.product') }}</h1>
                 <p class="rfm-auth__hero-kicker">{{ $brand['code'] }} <span>•</span> {{ $brand['name_en'] }}</p>
                 <p class="rfm-auth__hero-tagline">{{ __('brand.tagline') }}</p>
             </div>
-            <img src="{{ asset($brand['login_hero']) }}" alt="" class="rfm-auth__hero-image" loading="eager">
+
+            <img src="{{ asset($brand['login_hero']) }}" alt="" class="rfm-auth__hero-image" width="917" height="667" loading="eager" decoding="async">
         </aside>
     </div>
 

@@ -22,12 +22,15 @@ class DatabaseSeeder extends Seeder
         // Local development accounts only (password = "password", see UserFactory).
         User::factory()->platformAdmin()->create([
             'name' => 'Platform Admin',
+            'username' => 'admin',
             'email' => 'admin@rfm.test',
         ]);
 
         $owner = User::factory()->create([
             'name' => 'Demo Farm Owner',
+            'username' => 'owner',
             'email' => 'owner@rfm.test',
+            'phone' => '01000000000',
         ]);
 
         app(CreateFarm::class)($owner, [
