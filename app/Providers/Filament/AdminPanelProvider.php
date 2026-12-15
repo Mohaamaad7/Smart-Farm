@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Filament\Auth\Login;
 use App\Http\Middleware\EnterPlatformContext;
 use App\Providers\Filament\Concerns\ConfiguresRfmPanel;
 use Filament\Http\Middleware\Authenticate;
@@ -25,7 +26,7 @@ class AdminPanelProvider extends PanelProvider
         return $this->configureRfmPanel($panel)
             ->id('admin')
             ->path('admin')
-            ->login()
+            ->login(Login::class)
             ->brandName('RFM · Platform')
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\Filament\Admin\Resources')
             ->discoverPages(in: app_path('Filament/Admin/Pages'), for: 'App\Filament\Admin\Pages')

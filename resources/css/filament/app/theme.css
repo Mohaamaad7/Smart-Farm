@@ -1,0 +1,310 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+/* IBM Plex Sans Arabic — self-hosted (no external font CDN). Covers Arabic + Latin glyphs. */
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* ==========================================================================
+   RFM branded authentication screens (login / register / password reset)
+   Layout: resources/views/filament/auth/layout.blade.php
+   ========================================================================== */
+
+.rfm-auth {
+    --rfm-cream: #fbf8f1;
+    --rfm-ink: #1f2430;
+    --rfm-muted: #6b6f7a;
+    --rfm-line: #ece6d8;
+    --rfm-gold: #f2b01e;
+    --rfm-gold-strong: #e29e0c;
+
+    display: flex;
+    min-height: 100dvh;
+    background: var(--rfm-cream);
+    color: var(--rfm-ink);
+    font-feature-settings: 'kern', 'liga';
+}
+
+/* ---------- Form column ---------- */
+
+.rfm-auth__panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 1.5rem 1.25rem;
+}
+
+@media (min-width: 1024px) {
+    .rfm-auth__panel {
+        width: 44%;
+        max-width: 44rem;
+        padding: 2rem 3.5rem;
+    }
+}
+
+.rfm-auth__topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.rfm-auth__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rfm-auth__brand-logo {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 9999px;
+    object-fit: cover;
+    box-shadow: 0 0 0 2px #fff, 0 4px 12px rgb(120 90 30 / 0.18);
+}
+
+.rfm-auth__brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+}
+
+.rfm-auth__brand-code {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.rfm-auth__brand-name {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--rfm-muted);
+}
+
+.rfm-auth__langs {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--rfm-muted);
+}
+
+.rfm-auth__langs-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.rfm-auth__lang {
+    padding: 0.15rem 0.25rem;
+    border-radius: 0.375rem;
+    transition: color 0.15s ease;
+}
+
+.rfm-auth__lang:hover {
+    color: var(--rfm-ink);
+}
+
+.rfm-auth__lang.is-active {
+    font-weight: 700;
+    color: var(--rfm-ink);
+}
+
+.rfm-auth__langs-sep {
+    color: var(--rfm-line);
+}
+
+.rfm-auth__main {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 0;
+}
+
+.rfm-auth__card {
+    width: 100%;
+    max-width: 30rem;
+    padding: 2.25rem 2rem;
+    background: #fff;
+    border: 1px solid var(--rfm-line);
+    border-radius: 1.25rem;
+    box-shadow:
+        0 1px 2px rgb(60 45 15 / 0.04),
+        0 12px 32px -12px rgb(60 45 15 / 0.14);
+}
+
+@media (min-width: 640px) {
+    .rfm-auth__card {
+        padding: 2.5rem 2.5rem;
+    }
+}
+
+/* Filament's simple-page header inside our card */
+.rfm-auth__card .fi-simple-header {
+    margin-bottom: 1.75rem;
+    text-align: center;
+}
+
+.rfm-auth__card .fi-simple-header-heading {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--rfm-ink);
+}
+
+.rfm-auth__card .fi-simple-header-subheading {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    color: var(--rfm-muted);
+}
+
+/* Inputs: softer, roomier, brand focus ring */
+.rfm-auth__card .fi-input-wrp {
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.rfm-auth__card .fi-input {
+    font-size: 0.95rem;
+}
+
+.rfm-auth__card .fi-fo-field-label-content {
+    font-weight: 600;
+    color: var(--rfm-ink);
+}
+
+/* Primary submit button: brand gold, full width, generous height */
+.rfm-auth__card .fi-btn.fi-color-primary,
+.rfm-auth__card .fi-ac-btn-action.fi-color-primary {
+    min-height: 3rem;
+    border-radius: 0.75rem;
+    background: var(--rfm-gold);
+    color: #fff;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 6px 16px -6px rgb(226 158 12 / 0.55);
+}
+
+.rfm-auth__card .fi-btn.fi-color-primary:hover,
+.rfm-auth__card .fi-ac-btn-action.fi-color-primary:hover {
+    background: var(--rfm-gold-strong);
+}
+
+.rfm-auth__switch {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.925rem;
+    color: var(--rfm-muted);
+}
+
+.rfm-auth__switch a {
+    font-weight: 700;
+    color: var(--rfm-ink);
+    margin-inline-start: 0.25rem;
+}
+
+.rfm-auth__switch a:hover {
+    color: var(--rfm-gold-strong);
+}
+
+.rfm-auth__footer {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rfm-line);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--rfm-muted);
+}
+
+.rfm-auth__footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 0.4rem;
+}
+
+.rfm-auth__footer-links a:hover {
+    color: var(--rfm-ink);
+}
+
+/* ---------- Showcase column ---------- */
+
+.rfm-auth__hero {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .rfm-auth__hero {
+        position: relative;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        overflow: hidden;
+        background: linear-gradient(180deg, #d4e9f6 0%, #e7f1f2 38%, #eef3e4 100%);
+    }
+}
+
+.rfm-auth__hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 3.25rem 2.5rem 0;
+    text-align: center;
+}
+
+.rfm-auth__hero-title {
+    font-size: clamp(2rem, 2.6vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--rfm-ink);
+}
+
+.rfm-auth__hero-kicker {
+    margin-top: 0.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--rfm-ink);
+}
+
+.rfm-auth__hero-kicker span {
+    margin-inline: 0.4rem;
+    color: var(--rfm-gold-strong);
+}
+
+.rfm-auth__hero-tagline {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: #3b4250;
+}
+
+/* Full width, anchored to the bottom: the sky gradient fills any space above,
+   and only the grass at the bottom may be clipped on short viewports — never the sides. */
+.rfm-auth__hero-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: auto;
+    padding-top: 1.5rem;
+}
+
+/* ---------- Dark mode ---------- */
+
+.dark .rfm-auth {
+    --rfm-cream: #14161b;
+    --rfm-ink: #f3f1ec;
+    --rfm-muted: #a3a7b1;
+    --rfm-line: #2a2e36;
+}
+
+.dark .rfm-auth__card {
+    background: #1b1e24;
+    box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+}
+
+.dark .rfm-auth__card .fi-input-wrp {
+    background: #22262d;
+}

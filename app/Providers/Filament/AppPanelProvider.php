@@ -6,6 +6,10 @@ namespace App\Providers\Filament;
 
 use App\Filament\App\Pages\Tenancy\EditFarmProfile;
 use App\Filament\App\Pages\Tenancy\RegisterFarm;
+use App\Filament\Auth\Login;
+use App\Filament\Auth\Register;
+use App\Filament\Auth\RequestPasswordReset;
+use App\Filament\Auth\ResetPassword;
 use App\Http\Middleware\SyncFarmContext;
 use App\Models\Farm;
 use App\Providers\Filament\Concerns\ConfiguresRfmPanel;
@@ -29,9 +33,9 @@ class AppPanelProvider extends PanelProvider
             ->default()
             ->id('app')
             ->path('app')
-            ->login()
-            ->registration()
-            ->passwordReset()
+            ->login(Login::class)
+            ->registration(Register::class)
+            ->passwordReset(RequestPasswordReset::class, ResetPassword::class)
             ->profile()
             ->tenant(Farm::class, slugAttribute: 'slug')
             ->tenantRegistration(RegisterFarm::class)
