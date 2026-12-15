@@ -8,4 +8,5 @@ parameters:
         - database/factories
         - database/seeders
         - routes
+        - tests/Fixtures
     tmpDir: storage/framework/cache/phpstan

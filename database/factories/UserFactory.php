@@ -38,6 +38,11 @@ class UserFactory extends Factory
     /**
      * Indicate that the model's email address should be unverified.
      */
+    public function platformAdmin(): static
+    {
+        return $this->state(fn (array $attributes) => ['is_platform_admin' => true]);
+    }
+
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [
