@@ -26,3 +26,8 @@
 Thumbs.db
 *.log
 /.claude/settings.local.json
+.phpactor.json
+/.nova
+Homestead.json
+Homestead.yaml
+/database/*.sqlite
